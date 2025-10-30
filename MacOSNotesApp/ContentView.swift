@@ -20,6 +20,7 @@ struct ContentView: View {
             ) {
                 ForEach(notes) { note in
                     Text(note.title)
+                        .tag(note)
                 }
             }
             .navigationTitle("My Notes")
@@ -33,7 +34,12 @@ struct ContentView: View {
                 }
             }
         } detail: {
-
+            if let note = selectedNote {
+                NoteDetailView(note: binding(for: note))
+            } else {
+                Text("Select a note")
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 

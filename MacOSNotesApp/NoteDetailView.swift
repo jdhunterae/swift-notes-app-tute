@@ -8,11 +8,24 @@
 import SwiftUI
 
 struct NoteDetailView: View {
+    @Binding var note: Note
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack(alignment: .leading) {
+            TextField("Title", text: $note.title)
+                .font(.title)
+                .padding(.bottom)
+            TextEditor(text: $note.body)
+                .font(.body)
+                .border(Color.white.opacity(0.5))
+        }
+        .padding()
+        .navigationTitle($note.title)
     }
 }
 
 #Preview {
-    NoteDetailView()
+    @State var sampleNote = Note(title: "Preview", body: "Preview body.")
+
+    NoteDetailView(note: $sampleNote)
 }
